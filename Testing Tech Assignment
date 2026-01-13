@@ -1,0 +1,73 @@
+1.Differenent between Boundary value Analysis and Equivalence Partitioning:
+
+Boundary Value Analysis (BVA) focuses on Blackbox testing the edges of input ranges where errors are most likely.
+Equivalence Partitioning (EP) divides inputs into valid/invalid groups and  Blackbox tests representative values from each group. 
+Together, they reduce redundant test cases and improve coverage in black-box testing.
+
+
+ Key Differences Between BVA and EP
+
+| Aspect                                   | Boundary Value Analysis (BVA)                                                      | Equivalence Partitioning (EP) |
+
+| **Definition** |              Tests values at the boundaries of input ranges (minimum, maximum, just inside/outside).     | Divides input data into partitions (valid/invalid) and selects one representative value from each. |
+| **Focus**      |                 Edge cases where defects are most likely.                                                | Representative values from groups of inputs. |
+| **Example (Age input 18–60)** |      Test cases: 17, 18, 19, 59, 60, 61.                                                  | Test cases: one value from valid (e.g., 30) and one from invalid (e.g., 10, 70). |
+| **Number of Test Cases** |        Usually more, since multiple boundary values are tested.                                | Fewer, since only one value per partition is tested. |
+| **Error Detection** |               Good at catching off-by-one and boundary-related errors.                              | Good at catching errors across broad input ranges. |
+| **Use Case**                     | When input ranges are critical (e.g., login age restrictions, numeric limits).         | When inputs can be grouped logically (e.g., categories of valid/invalid data). |
+
+
+
+## Practical Example
+
+Suppose a system accepts [marks between 0 and 100]:
+
+- **Equivalence Partitioning (EP):**
+  - Valid partition: 0–100 --- pick one value (e.g., 50).
+  - Invalid partitions: <0 (e.g., -5), >100 (e.g., 120).
+
+- **Boundary Value Analysis (BVA):**
+  - Test values: -1, 0, 1, 99, 100, 101.
+
+ EP reduces the number of test cases, while BVA ensures edge conditions are thoroughly tested.
+
+
+2.What is state Transition Testing? in Which scenario we will be using this technique?
+
+State Transition Testing is a black-box testing technique used to verify how a system behaves when moving from one state to another based on inputs or events. 
+It is most useful in scenarios where the output depends not only on the current input but also on the system’s previous state, such as login systems, workflows, or transaction processes.
+
+
+## What is State Transition Testing?
+- **Definition:**|      A test design technique that models the system as a **finite state machine** with defined states, transitions, and events.  
+- **State:** |         Represents the condition or mode of the system at a given time.  
+- **Transition:**      |The movement from one state to another triggered by an event or input.  
+- **Objective:** |     To ensure the system correctly handles **valid and invalid transitions**, covering both expected and unexpected behaviors.
+
+
+
+## Scenarios Where It Is Used
+State Transition Testing is applied when:
+- **System behavior depends on history (previous state).**
+  - Example: ATM machine – inserting a card moves it from *Idle* → *Card Inserted* → *PIN Entered* → *Transaction*.  
+- **Login/authentication systems.**
+  - Example: A user enters the wrong password three times → system transitions to *Locked state*.  
+- **Workflows or approval processes.**
+  - Example: A document moves through states like *Draft → Submitted → Approved → Archived*.  
+- **Embedded systems or devices.**
+  - Example: A washing machine with states like *Idle → Washing → Rinsing → Spinning → Complete*.  
+- **Error handling.**
+  - Example: Invalid transitions (e.g., trying to withdraw money without entering a PIN) are tested to ensure proper error messages.
+
+
+## Advantages
+- Ensures **complete coverage of state-dependent behavior**.  
+- Detects **unexpected or invalid transitions**.  
+- Helps visualize complex systems using **state diagrams**.  
+- Reduces risk of missing defects in systems with **sequential logic**.
+
+
+
+
+
+
